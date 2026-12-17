@@ -192,6 +192,7 @@ h2 em { font-style: normal; }
 
 .hero-name-line { white-space: nowrap; }
 @media (max-width: 760px) { .hero h1 { font-size: clamp(52px, 20vw, 124px); } }
+@media (max-width: 760px) { .hero-name-line:first-child { padding-left: .2em; } }
 
 .hero-amp-mobile { display: none; }
 @media (max-width: 760px) { .hero-amp-desktop, .hero-amp-first { display: none; } .hero-amp-mobile { display: inline; margin-right: .1em; } }
