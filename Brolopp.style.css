@@ -158,6 +158,7 @@ body:after { right: -18px; bottom: -18px; background-image: url('Bilder/blomma3.
 @media (min-width: 761px) { .day-grid > .timeline { grid-column: 2; } }
 
 .route-actions .button { border-radius: 8px; }
+@media (max-width: 760px) { .route-actions { display: flex; flex-wrap: wrap; gap: 10px; } }
 
 .hero-copy { position: relative; top: -34px; }
 
