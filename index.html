@@ -447,30 +447,24 @@
 						const save = document.createElement('button');
 						save.type = 'button';
 						save.className = 'photo-save';
-						save.textContent = 'Spara i Bilder';
-						let shareFile;
-						save.addEventListener('click', async () => {
-							if (!shareFile) {
-								save.disabled = true;
-								save.textContent = 'Förbereder...';
-								try {
-									const response = await fetch(imageUrl);
-									if (!response.ok) throw new Error();
-									const blob = await response.blob();
-									shareFile = new File([blob], fileName, { type: blob.type });
-									if (!navigator.canShare({ files: [shareFile] })) throw new Error();
-									save.textContent = 'Tryck här för att spara';
-								} catch {
-									shareFile = null;
-									save.textContent = 'Använd Ladda ner';
-									return;
-								} finally { save.disabled = false; }
-								return;
-							}
-							try { await navigator.share({ files: [shareFile] }); }
-							catch (error) { if (error.name !== 'AbortError') save.textContent = 'Använd Ladda ner'; }
-						});
-						actions.append(save);
+						save.textContent = 'Spara bild';
+						const prepareSave = async () => {
+							try {
+								const response = await fetch(imageUrl);
+								if (!response.ok) throw new Error();
+								const blob = await response.blob();
+								const file = new File([blob], fileName, { type: blob.type });
+								if (!navigator.canShare({ files: [file] })) return;
+								save.addEventListener('click', async () => {
+									try { await navigator.share({ files: [file] }); }
+									catch (error) { if (error.name !== 'AbortError') { save.remove(); download.hidden = false; } }
+								});
+								download.hidden = true;
+								actions.append(save);
+							} catch { /* Keep the normal download link available. */ }
+						};
+						if (image.complete && image.naturalWidth) prepareSave();
+						else image.addEventListener('load', prepareSave, { once: true });
 					}
 					if (deleteToken) {
 						const removeButton = document.createElement('button');
