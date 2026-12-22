@@ -101,6 +101,13 @@ body:after { right: -18px; bottom: -18px; background-image: url('Bilder/blomma3.
 .attendee-details { display: grid; gap: 0; margin-top: 28px; }
 .attendee-details label { margin: 0 0 2px; text-transform: none; letter-spacing: 0; font-size: 13px; }
 .attendee-details input:not(:last-child), .attendee-details textarea:not(:last-child) { margin-bottom: 18px; }
+@media (max-width: 760px) {
+ .person-fields > .attendance-field { margin-bottom: 0 !important; }
+ .attendee-details { margin-top: 34px; }
+ .attendee-details textarea[data-field="allergies"] { margin-bottom: 0; }
+ .attendee-details .attendance-field { margin-top: 34px !important; margin-bottom: 34px !important; }
+ .attendee-details input[data-field="danceSong"] { margin-bottom: 34px; }
+}
 .rsvp-people-form > label { margin-top: 28px; }
 .rsvp-form .button-light { border-radius: 5px; background: var(--sand); color: var(--ink); }
 .rsvp-form .button-light:hover { background: var(--cream); }
