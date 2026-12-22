@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;600&family=Dancing+Script:wght@500;600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="Brolopp.style.css?v=hero-img1964-color-v105">
+	<link rel="stylesheet" href="Brolopp.style.css?v=hero-img1964-color-v106">
 </head>
 <body>
 	<header class="site-header">
@@ -443,6 +443,35 @@
 					download.href = `${imageUrl}?download=${encodeURIComponent(fileName)}`;
 					download.textContent = 'Ladda ner';
 					actions.append(download);
+					if (navigator.share && navigator.canShare && window.matchMedia('(max-width: 760px)').matches) {
+						const save = document.createElement('button');
+						save.type = 'button';
+						save.className = 'photo-save';
+						save.textContent = 'Spara i Bilder';
+						let shareFile;
+						save.addEventListener('click', async () => {
+							if (!shareFile) {
+								save.disabled = true;
+								save.textContent = 'Förbereder...';
+								try {
+									const response = await fetch(imageUrl);
+									if (!response.ok) throw new Error();
+									const blob = await response.blob();
+									shareFile = new File([blob], fileName, { type: blob.type });
+									if (!navigator.canShare({ files: [shareFile] })) throw new Error();
+									save.textContent = 'Tryck här för att spara';
+								} catch {
+									shareFile = null;
+									save.textContent = 'Använd Ladda ner';
+									return;
+								} finally { save.disabled = false; }
+								return;
+							}
+							try { await navigator.share({ files: [shareFile] }); }
+							catch (error) { if (error.name !== 'AbortError') save.textContent = 'Använd Ladda ner'; }
+						});
+						actions.append(save);
+					}
 					if (deleteToken) {
 						const removeButton = document.createElement('button');
 						removeButton.className = 'photo-delete';

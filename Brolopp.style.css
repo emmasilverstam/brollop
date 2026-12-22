@@ -147,6 +147,7 @@ body:after { right: -18px; bottom: -18px; background-image: url('Bilder/blomma3.
 .photo-card-name { min-width: 0; margin: 0; font-size: 13px; overflow-wrap: anywhere; }
 .photo-card-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 12px; }
 .photo-download { flex: 0 0 auto; border-bottom: 1px solid var(--line); font-size: 12px; }
+.photo-save { border: 0; border-bottom: 1px solid var(--coral); padding: 0; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
 .photo-delete, .photo-delete-link { flex: 0 0 auto; padding: 0; border: 0; border-bottom: 1px solid transparent; background: transparent; color: #8e3e3e; font: 12px var(--sans); cursor: pointer; }
 .photo-delete-link { color: var(--ink); }
 .photo-delete:hover, .photo-delete-link:hover { border-bottom-color: currentColor; }

@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const projectUrl = Deno.env.get("SUPABASE_URL");
 const bucketName = "kvallens-bilder";
 const tokenTable = "photo_delete_tokens";
-const allowedOrigin = "https://emmasilverstam.github.io";
+const allowedOrigin = "https://gustavochkarin.se";
 const maxFileSize = 10 * 1024 * 1024;
 const maxFileCount = 8;
 const maxRequestSize = 50 * 1024 * 1024;

@@ -11,7 +11,7 @@ För att aktivera uppladdning och privata borttagningslänkar:
 4. Med Supabase CLI installerad och inloggad, kör `supabase functions deploy manage-photos --project-ref kvmlbxgizxypvloilbds` från repots rot. Behåll `verify_jwt = true` i `supabase/config.toml`.
 5. Publicera `index.html` och `Brolopp.style.css` först när backend är klar.
 
-Funktionen tillåter webbplatsens origin `https://emmasilverstam.github.io`. Den använder Supabases servernyckel från funktionens miljö; lägg aldrig en sådan nyckel i HTML eller Git.
+Funktionen tillåter webbplatsens origin `https://gustavochkarin.se`. Den använder Supabases servernyckel från funktionens miljö; lägg aldrig en sådan nyckel i HTML eller Git.
 
 Kontrollera på den publicerade sidan att en bild kan laddas upp, visas och laddas ner. Kopiera dess privata borttagningslänk, öppna den i en annan webbläsare och bekräfta borttagningen. Bilden ska försvinna ur galleriet och länken ska därefter inte kunna användas igen. Kontrollera också att en annan gästs bilder inte har en borttagningsknapp och att en ändrad token nekas.
 
